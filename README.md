@@ -16,3 +16,28 @@
 - 🔌 **ATS Integration Ready**: RESTful API designed for CRM/ATS system integration
 
 ## 🏗️ Architecture
+┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
+│   Resume Files  │────▶│  Resume Parser   │────▶│  Structured     │
+│  (PDF/DOCX/TXT) │     │  • Text Extract  │     │  ResumeText     │
+└─────────────────┘     │  • Skill Extract │     └────────┬────────┘
+                        └──────────────────┘              │
+                                                          ▼
+┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
+│  Job Description│────▶│ Evaluation Chain │◀───▶│  FAISS RAG      │
+│  • Skills       │     │  • LLM Scoring   │     │  • Semantic     │
+│  • Requirements │     │  • JSON Output   │     │    Similarity   │
+└─────────────────┘     └────────┬─────────┘     └─────────────────┘
+                                 │
+                                 ▼
+                        ┌─────────────────┐
+                        │ Ranking Agent   │
+                        │ • Score Sorting │
+                        │ • Categorization│
+                        └────────┬────────┘
+                                 │
+                                 ▼
+                        ┌─────────────────┐
+                        │ FastAPI Response│
+                        │ • Ranked JSON   │
+                        │ • Summary Stats │
+                        └─────────────────┘
